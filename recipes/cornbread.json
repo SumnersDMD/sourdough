@@ -1,0 +1,20 @@
+{
+  "title": "Sourdough Cornbread",
+  "category": "Quick breads",
+  "source": "IMG_6500.JPG",
+  "ingredients": {
+    "Ingredients": [
+      "145 g sourdough starter",
+      "1 cup cornmeal",
+      "5 g baking soda",
+      "5 g baking powder",
+      "5 g salt",
+      "1 egg",
+      "1 cup buttermilk",
+      "1 cup all-purpose flour"
+    ]
+  },
+  "steps": ["Turn oven to 400°F and preheat cast iron skillet with Tbs oil", "Mix all dry ingredients", "Add wet ingredients", "Mix until just combined", "Pour into hot-greased skillet", "Bake at 375°F for 25-30 minutes"],
+  "notes": ["I'm not sure of amounts for buttermilk and flour. I have always done this by eye and it has always turned out fine."],
+  "review": "Check the overwritten salt amount. The page says “cup” for cornmeal and gives no amounts for buttermilk or flour."
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Pizza Dough",
+  "category": "Savory",
+  "source": "IMG_6504.JPG",
+  "ingredients": {
+    "Single batch": [
+      "356 g all-purpose flour",
+      "172 g water",
+      "19 g olive oil",
+      "9 g salt",
+      "150 g sourdough starter"
+    ],
+    "Triple batch": [
+      "1068 g all-purpose flour",
+      "516 g water",
+      "57 g olive oil",
+      "27 g salt",
+      "450 g sourdough starter"
+    ],
+    "Triple batch additions": [
+      "4 g garlic",
+      "1 g oregano",
+      "1 g basil"
+    ]
+  },
+  "steps": [],
+  "notes": [],
+  "review": ""
+}

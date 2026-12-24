@@ -1,0 +1,11 @@
+{
+  "folders": [
+    {
+      "name": "Sourdough",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "editor.wordWrap": "on"
+  }
+}

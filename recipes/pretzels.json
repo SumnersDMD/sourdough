@@ -1,0 +1,31 @@
+{
+  "title": "Pretzels",
+  "category": "Savory",
+  "source": "IMG_6503.JPG",
+  "ingredients": {
+    "Dough": [
+      "100 g sourdough starter",
+      "255 g water",
+      "40 g honey",
+      "10 g salt",
+      "500 g all-purpose flour"
+    ],
+    "Water bath": [
+      "6 cups water",
+      "2 tbsp baking soda",
+      "1 tbsp brown sugar"
+    ],
+    "Egg wash": [
+      "1 egg",
+      "1 tbsp salt"
+    ]
+  },
+  "steps": [
+    "Mix and let rise for about 12 hours.",
+    "Divide into 16 pieces.",
+    "Boil in the water bath for 30 seconds per side.",
+    "Apply the egg wash. Bake at 425°F for 12–14 minutes."
+  ],
+  "notes": [],
+  "review": ""
+}
