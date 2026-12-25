@@ -2,3 +2,5 @@ photos/
 dist/
 .vercel/
 node_modules/
+.local/
+.env*

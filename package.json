@@ -3,6 +3,12 @@
   "private": true,
   "scripts": {
     "build": "node build.mjs",
-    "start": "node build.mjs --serve"
+    "start": "node build.mjs --serve",
+    "test": "node --test test/accounts.mjs",
+    "migrate": "node migrate.mjs"
+  },
+  "dependencies": {
+    "better-auth": "^1.7.32",
+    "pg": "^8.23.1"
   }
 }

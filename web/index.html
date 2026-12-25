@@ -1,11 +1,27 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#873d21">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sourdough">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="icon" href="./icon-192.png">
 <title>Sourdough</title>
 <style>/* styles */</style>
 <header><a href="#" id="brand"><svg width="32" height="40" viewBox="0 0 32 40" fill="currentColor"><path d="M16 39V16m0 1Q7 9 16 1q9 8 0 16M15 24Q4 23 3 12q11 2 12 12m2 0q11-1 12-12-11 2-12 12M15 35Q4 34 3 23q11 2 12 12m2 0q11-1 12-12-11 2-12 12" stroke="currentColor"/></svg>Sourdough</a>
-<button id="print">Print recipe</button></header>
+<div class="actions"><button id="print">Print recipe</button>
+<button id="account">Sign in</button></div></header>
+<dialog id="panel" aria-labelledby="panelTitle">
+  <form id="form">
+    <h2 id="panelTitle"></h2>
+    <div id="fields"></div>
+    <p role="alert" id="error"></p>
+    <div class="actions"><button type="button" id="cancel">Cancel</button>
+      <button type="submit" id="submit">Save</button></div>
+  </form>
+</dialog>
 <main>
 <aside>
 <h2>Recipe book <small id="count"></small></h2>
@@ -25,6 +41,19 @@
 <path fill="#ffe8bf" d="M37 85Q38 51 83 34Q52 59 37 85ZM78 91Q77 48 126 30Q94 56 78 91ZM121 92Q123 51 164 39Q135 62 121 92ZM164 94Q163 63 192 55Q173 73 164 94Z"/>
 <path d="M49 74l13-17m28 20 16-21m27 21 13-16m28 20 9-12M26 82l3-6m28 14 3-4m7-20 2-4m44-16 2-2m-10 43 3-4m40 6 2-4m47 3 1-4M37 105q40 19 126 9" stroke-width="1.4"/>
 </g></svg></div>
+<div class="tools">
+  <button id="edit">Customize recipe</button>
+  <label>Batch
+    <select id="batch">
+      <option value="0.5">½×</option><option value="1" selected>1×</option>
+      <option value="1.5">1½×</option><option value="2">2×</option>
+      <option value="3">3×</option><option value="4">4×</option>
+    </select>
+  </label>
+  <button id="awake" aria-pressed="false">Keep screen awake</button>
+  <button id="clear">Reset checks</button>
+</div>
+<div id="alerts" role="status"><div id="power"></div><div id="storage"></div></div>
 <div id="body"></div>
 </article>
 </main>

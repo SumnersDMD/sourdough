@@ -1,0 +1,4 @@
+.local/
+photos/
+.env*
+test/
