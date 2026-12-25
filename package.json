@@ -4,7 +4,7 @@
   "scripts": {
     "build": "node build.mjs",
     "start": "node build.mjs --serve",
-    "test": "node --test test/accounts.mjs",
+    "test": "node --test test/accounts.mjs test/measures.mjs",
     "migrate": "node migrate.mjs"
   },
   "dependencies": {

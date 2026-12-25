@@ -1,4 +1,10 @@
 const $ = selector => document.querySelector(selector)
+applyTheme()
+$('#theme').onclick = () => {
+  themeChoice = document.documentElement.classList.contains('dark') ? 'light' : 'dark'
+  applyTheme()
+  try { localStorage.setItem('sourdough.theme', themeChoice) } catch {}
+}
 const search = $('#search'), filter = $('#filter'), nav = $('nav')
 function add(parent,tag,text='') {
   const el = document.createElement(tag)
@@ -23,17 +29,6 @@ function save(key,value) {
     $('#storage').textContent = 'Storage unavailable. Changes will last until you reload.'
   }
 }
-const fractions = {'¼':.25,'½':.5,'¾':.75}
-function scale(item, factor) {
-  if (factor === 1) return item
-  return item.replace(/^(\d+(?:\.\d+)?)?([¼½¾]?) (\S+)(?= |$)/, (match,n,f,unit) => {
-    if (!n && !f) return match
-    const amount = Number((((Number(n) || 0) + (fractions[f] || 0)) * factor).toFixed(5))
-    if (/^(egg|cup)s?$/.test(unit)) unit = unit.replace(/s$/,'') + (amount > 1 ? 's' : '')
-    return amount + ' ' + unit
-  })
-}
-
 function render() {
   const results = book.filter(r =>
     (!filter.value || (filter.value === 'review' ? r.review : r.category === filter.value)) &&
@@ -96,16 +91,14 @@ function render() {
       const label = add(list,'label')
       const box = add(label,'input')
       box.type = 'checkbox'
-      const {key:ingredientKey,rest} = ingredient(group,item)
-      const override = personal?.amounts[ingredientKey]
-      const line = override ? override + ' ' + rest : item
+      const measure = ingredient(group,item,personal?.amounts,factor)
       const key = prefix + 'check:' + JSON.stringify([r.id,factor,group,item])
       box.checked = saved(key) === '1'
       box.onchange = () => save(key,box.checked ? '1' : '0')
-      const text = add(label,'span',scale(line,factor))
-      if (override) {
+      const text = add(label,'span',measure.line)
+      if (measure.adjusted) {
         text.className = 'adjusted'
-        text.title = 'Original at 1×: ' + item
+        text.title = 'Original at 1×: ' + measure.original
       }
     }
   }

@@ -11,13 +11,22 @@
       "10 g olive oil",
       "30 g honey",
       "22 g salt",
-      "30 g wheat bran",
-      "48 g chia"
+      "If fiber add-ins are added, water will need to be increased by ~10%"
     ]
   },
-  "steps": [],
+  "steps": [
+    "Mix all ingredients; dough will be wet.",
+    "Stretch and fold 3-4 times over 2 hours.",
+    "Let rise for several hours until doubled.",
+    "Shape into a loaf.",
+    "Place in a greased bread pan.",
+    "Let rise for 1 hour.",
+    "Bake at 400°F for 30 minutes covered.",
+    "Reduce to 350°F and bake for another 20 minutes."
+  ],
   "notes": [
-    "Double batch. Total flour is 1,000 g. The water amount was revised to 705 g."
+    "Double batch.",
+    "Optional add-ins: wheat bran, chia, oats, flax."
   ],
   "review": ""
 }

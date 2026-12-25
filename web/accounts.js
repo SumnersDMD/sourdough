@@ -1,11 +1,3 @@
-// Use the original group and line so reordering never moves a saved amount to another ingredient.
-function ingredient(group,item) {
-  const key = JSON.stringify([group,item])
-  const parts = item.match(/^(\d+(?:\.\d+)?)?([¼½¾]?) (.+)$/)
-  if (!parts) return {key,rest:item,amount:''}
-  return {key,rest:parts[3],amount:String(Number(parts[1] || 0) + (fractions[parts[2]] || 0))}
-}
-
 const panel = $('#panel'), fields = $('#fields'), form = $('#form')
 const submit = $('#submit'), cancel = $('#cancel'), errorBox = $('#error')
 const accountChannel = typeof BroadcastChannel === 'function' ? new BroadcastChannel('sourdough-session') : null
@@ -128,15 +120,15 @@ function editRecipe(recipe) {
   for (const [group,items] of Object.entries(recipe.ingredients)) {
     add(fields,'h3',group)
     for (const item of items) {
-      const {key,rest,amount} = ingredient(group,item)
-      const labelText = rest.replace(/^(g|kg|ml|oz|lb|cups?|tsp|tbsp) (.+)$/, '$2 ($1)')
+      const {key,name,unit,amount,value} = ingredient(group,item,original?.amounts)
+      const labelText = name + ' (' + unit + ')'
       const input = add(add(fields,'label',labelText),'input')
       input.className = 'quantity'
-      input.placeholder = amount || 'e.g. 20 g'
-      input.value = original?.amounts[key] ?? amount
-      input.pattern = '[0-9]{1,6}([.][0-9]{1,4})?' + (amount?'':' (g|kg|oz|lb|ml|tsp|tbsp|cups?)')
-      if (amount) input.inputMode = 'decimal'
-      input.title = amount?'Enter a number, such as 1.5':'Enter a quantity with units, such as 20 g or 1 cup'
+      input.placeholder = amount || 'Optional'
+      input.value = value
+      input.pattern = '[0-9]{1,6}([.][0-9]{1,4})?'
+      input.inputMode = 'decimal'
+      input.title = 'Enter a number, such as 1.5'
       rows.push({input,amount,key})
     }
   }

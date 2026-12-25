@@ -23,7 +23,7 @@ function build() {
   const html = read('index.html')
     .replace('/* styles */', () => read('style.css'))
     .replace('/* recipes */', () => JSON.stringify(recipes).replaceAll('<','\\u003c'))
-    .replace('/* app */', () => read('app.js') + '\n' + read('accounts.js'))
+    .replace('/* app */', () => read('measures.js') + '\n' + read('app.js') + '\n' + read('accounts.js'))
   mkdirSync('dist',{recursive:true})
   writeFileSync('dist/index.html',html)
   const worker = read('sw.js')

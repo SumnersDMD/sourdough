@@ -13,7 +13,8 @@
       "1 egg",
       "1 tsp vanilla",
       "60 g butter",
-      "100 g sourdough starter"
+      "100 g sourdough starter",
+      "50g small chocolate chips"
     ],
     "Glaze": [
       "Brown butter",
@@ -24,9 +25,15 @@
     ]
   },
   "steps": [
+    "Rough mix the stiff dough.",
+    "Roll out using extra flourand cut into scones.",
+    "if pull apart layers are desired, roll out and fold over several times.",
+    "Place on a parchment-lined baking sheet.",
     "Bake at 400°F for 5 minutes.",
     "Reduce to 375°F and bake for 15–20 minutes."
   ],
-  "notes": [],
-  "review": "The heading reads “Choc Coffee Scones.” Chocolate is absent from the list. Glaze amounts are missing."
+  "notes": [
+    "Testing out a coffee glaze.",
+    "Updates to come."
+  ]
 }
