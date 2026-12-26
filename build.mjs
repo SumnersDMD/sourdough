@@ -12,7 +12,8 @@ const assets = {
 function build() {
   const recipes = readdirSync('recipes').filter(f => f.endsWith('.json')).map(file => {
     const r = JSON.parse(readFileSync('recipes/' + file, 'utf8'))
-    if (!/^[a-z0-9-]+\.json$/.test(file) || !r.title || !r.category ||
+    delete r.category
+    if (!/^[a-z0-9-]+\.json$/.test(file) || !r.title ||
         !Object.keys(r.ingredients).length ||
         ![r.steps,r.notes,...Object.values(r.ingredients)].every(a =>
           Array.isArray(a) && a.every(s => typeof s === 'string')))

@@ -5,15 +5,13 @@ $('#theme').onclick = () => {
   applyTheme()
   try { localStorage.setItem('sourdough.theme', themeChoice) } catch {}
 }
-const search = $('#search'), filter = $('#filter'), nav = $('nav')
+const search = $('#search'), nav = $('nav')
 function add(parent,tag,text='') {
   const el = document.createElement(tag)
   el.textContent = text
   parent.append(el)
   return el
 }
-for (const category of new Set(book.map(r => r.category))) filter.add(new Option(category))
-filter.add(new Option('Needs review','review'))
 
 const batch = $('#batch')
 let profile = null
@@ -31,7 +29,6 @@ function save(key,value) {
 }
 function render() {
   const results = book.filter(r =>
-    (!filter.value || (filter.value === 'review' ? r.review : r.category === filter.value)) &&
     [r.title,...Object.values(r.ingredients).flat(),...r.notes].join(' ').toLowerCase()
       .includes(search.value.trim().toLowerCase()))
   const current = results.find(r => r.id === location.hash.slice(1)) || results[0]
@@ -39,7 +36,7 @@ function render() {
   $('#count').textContent = results.length
   $('article').hidden = !current
   if (!current) {
-    add(nav,'p','No matches. Try another ingredient or category.')
+    add(nav,'p','No matches. Try another recipe or ingredient.')
     return
   }
   for (const r of results) {
@@ -65,7 +62,6 @@ function render() {
   }
   document.title = r.title + ' · Sourdough'
   $('h1').textContent = r.title
-  $('#category').textContent = r.category
   const total = Object.values(r.ingredients).flat().length
   $('#summary').textContent = factor === 1 ? total + ' ingredients' : factor + '× ingredients · Original method and notes'
   const body = $('#body')
@@ -117,8 +113,8 @@ function render() {
   }
   add(method,'small',r.source)
 }
-search.oninput = filter.onchange = window.onhashchange = render
-$('#brand').onclick = () => { search.value = filter.value = ''; render() }
+search.oninput = window.onhashchange = render
+$('#brand').onclick = () => { search.value = ''; render() }
 $('#print').onclick = () => window.print()
 render()
 
