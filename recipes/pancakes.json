@@ -15,7 +15,10 @@
       "5 g salt"
     ]
   },
-  "steps": [],
-  "notes": [],
+  "steps": ["mix all ingredients together before bed and let sit overnight", "cook pancakes on a griddle or pan until golden brown"],
+  "notes": [
+    "If you simply must overmix, do it at night and let it sit, in the morning just roll it a couple of time and cook it up.",
+    "If you want to make waffles instead, just add a little more milk and thin the batter."
+  ],
   "review": ""
 }

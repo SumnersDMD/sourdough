@@ -10,20 +10,16 @@
       "9 g salt",
       "150 g sourdough starter"
     ],
-    "Triple batch": [
-      "1068 g all-purpose flour",
-      "516 g water",
-      "57 g olive oil",
-      "27 g salt",
-      "450 g sourdough starter"
-    ],
-    "Triple batch additions": [
-      "4 g garlic",
-      "1 g oregano",
-      "1 g basil"
+    "Additions": [
+      "2 garlic cloves",
+      "1 Tbs oregano",
+      "1 Tbs basil"
     ]
   },
-  "steps": [],
-  "notes": [],
+  "steps": ["mix all ingredients together and knead until smooth", "cover dough and let rise for 4-6 hours or until doubled in size", "preheat oven to max temperature with pizza stone inside", "roll out dough and add toppings of choice", "bake for 12-15 minutes or until crust is golden brown"],
+  "notes": [
+    "makes 4 medium size pizzas",
+    "stiffer than normal pizza dough but doesn't require all of the stretching and folding"
+  ],
   "review": ""
 }

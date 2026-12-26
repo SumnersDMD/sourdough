@@ -5,7 +5,7 @@ import {runInNewContext} from 'node:vm'
 
 const ingredient = runInNewContext(readFileSync('web/measures.js','utf8') + '\ningredient')
 
-test('all measured ingredients use grams, fluid ounces or egg counts across batch sizes',()=>{
+test('all measured ingredients scale across batch sizes',()=>{
   for (const file of readdirSync('recipes').filter(f=>f.endsWith('.json'))) {
     const recipe = JSON.parse(readFileSync('recipes/'+file))
     for (const [group,items] of Object.entries(recipe.ingredients)) {
@@ -13,6 +13,8 @@ test('all measured ingredients use grams, fluid ounces or egg counts across batc
         for (const factor of [.5,1,1.5,2,3,4]) {
           const {line,amount} = ingredient(group,item,{},factor)
           if (/ eggs?$/.test(item)) assert.match(line,/^\d+(\.\d+)? eggs?$/)
+          else if (/ garlic cloves?$/.test(item)) assert.match(line,/^\d+(\.\d+)? garlic cloves?$/)
+          else if (/ Tbs /.test(item)) assert.match(line,/^\d+(\.\d+)? Tbs .+$/)
           else if (amount) assert.match(line,/^\d+(\.\d+)? (g|fl oz) .+$/,item)
           else assert.equal(line,item)
         }
@@ -23,6 +25,10 @@ test('all measured ingredients use grams, fluid ounces or egg counts across batc
 
 test('volume, weight, eggs and saved amounts',()=>{
   const measure = (item,amounts,factor)=>ingredient('Mix',item,amounts,factor)
+  assert.equal(measure('2 garlic cloves',{},.5).line,'1 garlic clove')
+  assert.equal(measure('1 garlic clove',{},2).line,'2 garlic cloves')
+  assert.equal(measure('1 clove').unit,'count')
+  assert.equal(measure('1 Tbs oregano',{},2).line,'2 Tbs oregano')
   assert.equal(measure('¼ cup milk').line,'2 fl oz milk')
   assert.equal(measure('1½ tbsp baking powder').line,'18 g baking powder')
   assert.equal(measure('2 eggs').line,'2 eggs')

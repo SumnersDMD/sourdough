@@ -19,13 +19,15 @@ function ingredient(group,item,amounts={},factor=1) {
   const sourceKey = JSON.stringify([group,item])
   const parts = item.match(/^(\d+(?:\.\d+)?)?([¼½¾]?) (.+)$/)
   const egg = /^eggs?$/.test(parts?.[3])
-  const [,sourceUnit,name] = parts && !egg ? parts[3].match(/^(fl oz|\S+) (.+)$/) : [null,null,egg?'Eggs':item]
+  const counted = egg ? 'egg' : parts?.[3].match(/^(?:garlic )?clove(?=s?$)/i)?.[0].toLowerCase()
+  const [,sourceUnit,name] = parts && !counted ? parts[3].match(/^(fl oz|\S+) (.+)$/) :
+    [null,null,counted ? counted[0].toUpperCase()+counted.slice(1)+'s' : item]
   const food = name.toLowerCase().split(' (')[0]
   const density = liquidDensity[food]
-  const unit = egg ? 'count' : density ? 'fl oz' : 'g'
+  const unit = counted ? 'count' : sourceUnit === 'Tbs' ? 'Tbs' : density ? 'fl oz' : 'g'
   const key = JSON.stringify([group,item,unit])
   function convert(value,from) {
-    if (egg) return value
+    if (counted || unit === 'Tbs') return value
     if (density && from === 'oz') return value
     if (from in volumeOz) {
       const oz = value * volumeOz[from]
@@ -49,7 +51,7 @@ function ingredient(group,item,amounts={},factor=1) {
   function line(n,multiple=1) {
     if (n == null) return name
     const quantity = Number((n * multiple).toFixed(2))
-    if (egg) return quantity + (quantity > 1 || quantity === 0 ? ' eggs' : ' egg')
+    if (counted) return quantity + ' ' + counted + (quantity > 1 || quantity === 0 ? 's' : '')
     return quantity + ' ' + unit + ' ' + name
   }
   const current = custom == null ? base : Number(custom)

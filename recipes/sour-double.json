@@ -1,5 +1,5 @@
 {
-  "title": "Sour Double",
+  "title": "Basic Boule",
   "category": "Bread",
   "source": "IMG_6501.JPG",
   "ingredients": {
@@ -11,9 +11,20 @@
       "25 g salt"
     ]
   },
-  "steps": [],
+  "steps": [
+    "mix flour and water and autolyse for 30 minutes",
+    "add starter and salt and knead until smooth",
+    "complete 3-4 stretch and folds",
+    "let dough rise for 4-6 hours or until doubled in size",
+    "preheat oven to 450°F with Dutch oven inside",
+    "shape dough into boule and place in Dutch oven",
+    "bake for 30 minutes with lid on, then 15 minutes with lid off"
+  ],
   "notes": [
-    "75% hydration as written. Crossed-out additions omitted."
+    "makes 2 loaves",
+    "this is the base for any number of inclusions",
+    "sample inclusions: rosemary and garlic, cheddar and jalapeño, olives and sun-dried tomatoes, cinnamon and raisins, chocolate chips",
+    "for inclusions, add them after the first stretch and fold"
   ],
   "review": "A separate “Cinn Raisin ×1” note is cut off at the bottom."
 }
